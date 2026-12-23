@@ -1,0 +1,57 @@
+
+DBSCHEMA Schema Utility       INFORMIX-SQL Version 7.31.FD2   
+Copyright (C) Informix Software, Inc., 1984-1998
+Software Serial Number ACP#J267193
+{ TABLE "davej".xsi_comment_t row size = 914 number of columns = 17 index size = 
+              0 }
+create table "davej".xsi_comment_t 
+  (
+    comment1 varchar(255) not null ,
+    comment2 varchar(255),
+    flag char(1),
+    text varchar(255),
+    except1 char(1) 
+        default ' ',
+    spec1_no integer 
+        default 0,
+    spec1_txt varchar(30),
+    except2 char(1) 
+        default ' ',
+    spec2_no integer 
+        default 0,
+    spec2_txt varchar(30),
+    except3 char(1) 
+        default ' ',
+    spec3_no integer 
+        default 0,
+    spec3_txt varchar(30),
+    except4 char(1) 
+        default ' ',
+    spec4_no integer 
+        default 0,
+    spec4_txt varchar(30),
+    status char(1) 
+        default 'N',
+    
+    check (except1 IN ('X' ,' ' )),
+    
+    check ((spec1_no >= 0 ) AND (spec1_no <= 255 ) ),
+    
+    check (except2 IN ('X' ,' ' )),
+    
+    check ((spec2_no >= 0 ) AND (spec2_no <= 255 ) ),
+    
+    check (except3 IN ('X' ,' ' )),
+    
+    check ((spec3_no >= 0 ) AND (spec3_no <= 255 ) ),
+    
+    check (except4 IN ('X' ,' ' )),
+    
+    check ((spec4_no >= 0 ) AND (spec4_no <= 255 ) )
+  );
+revoke all on "davej".xsi_comment_t from "public";
+
+
+
+
+
